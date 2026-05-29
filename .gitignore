@@ -1,0 +1,50 @@
+# Cadence Virtuoso auto-generated files
+*.log
+*.cdslck
+*.swp
+*.bak
+.cdsinit
+cds.lib
+cdslck
+virtuoso.drc
+
+# Simulation run data (keep only exported results)
+psf/
+rawdata/
+*.raw
+*.asc
+*.dat
+*.tran
+spectre.out
+*.measure
+
+# Cadence database internals
+*/sch/
+*/lay/
+*.pcell
+*.cdb
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor temp files
+*~
+*.tmp
+\#*\#
+
+# Python / scripts
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX (if report was compiled locally)
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.out
+*.toc
+*.lof
+*.lot

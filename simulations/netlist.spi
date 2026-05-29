@@ -1,0 +1,80 @@
+* ============================================================
+* Current Starved VCO (CSVCO) — SPICE Netlist
+* Government Engineering College Thrissur
+* Technology: GPDK 90nm CMOS
+* Tool: Cadence Virtuoso / Spectre
+* Date: March 2026
+* ============================================================
+* Ports: VDD, GND, Vctrl, VCO_out
+* ============================================================
+
+.SUBCKT CSVCO VDD GND Vctrl VCO_out
+
+* ── Bias Stage ────────────────────────────────────────────
+* M5: NMOS diode-connected bias (Vctrl input)
+M5  Vbias_n  Vctrl   GND    GND   nmos  W=1u  L=100n
+
+* M6: PMOS diode-connected bias (mirrors to M4)
+M6  Vbias_p  Vbias_p VDD    VDD   pmos  W=2u  L=100n
+
+* ── Delay Stage 1 ─────────────────────────────────────────
+* M4_1: PMOS current source (top starving)
+M4_1  net1   Vbias_p VDD    VDD   pmos  W=2u  L=100n
+* M3_1: PMOS inverter pull-up
+M3_1  net1   in1     net1a  VDD   pmos  W=2u  L=100n
+* M2_1: NMOS inverter pull-down
+M2_1  net1b  in1     net1c  GND   nmos  W=1u  L=100n
+* M1_1: NMOS current sink (bottom starving)
+M1_1  net1c  Vctrl   GND    GND   nmos  W=1u  L=100n
+
+* ── Delay Stage 2 ─────────────────────────────────────────
+M4_2  net2   Vbias_p VDD    VDD   pmos  W=2u  L=100n
+M3_2  net2   net1    net2a  VDD   pmos  W=2u  L=100n
+M2_2  net2b  net1    net2c  GND   nmos  W=1u  L=100n
+M1_2  net2c  Vctrl   GND    GND   nmos  W=1u  L=100n
+
+* ── Delay Stage 3 ─────────────────────────────────────────
+M4_3  net3   Vbias_p VDD    VDD   pmos  W=2u  L=100n
+M3_3  net3   net2    net3a  VDD   pmos  W=2u  L=100n
+M2_3  net3b  net2    net3c  GND   nmos  W=1u  L=100n
+M1_3  net3c  Vctrl   GND    GND   nmos  W=1u  L=100n
+
+* ── Delay Stage 4 ─────────────────────────────────────────
+M4_4  net4   Vbias_p VDD    VDD   pmos  W=2u  L=100n
+M3_4  net4   net3    net4a  VDD   pmos  W=2u  L=100n
+M2_4  net4b  net3    net4c  GND   nmos  W=1u  L=100n
+M1_4  net4c  Vctrl   GND    GND   nmos  W=1u  L=100n
+
+* ── Delay Stage 5 ─────────────────────────────────────────
+M4_5  net5   Vbias_p VDD    VDD   pmos  W=2u  L=100n
+M3_5  net5   net4    net5a  VDD   pmos  W=2u  L=100n
+M2_5  net5b  net4    net5c  GND   nmos  W=1u  L=100n
+M1_5  net5c  Vctrl   GND    GND   nmos  W=1u  L=100n
+
+* ── Feedback (net5 → in1) ─────────────────────────────────
+* Ring feedback: output of stage 5 feeds back to input of stage 1
+* (in1 is connected to net5 — the ring closure)
+* Note: in Cadence, this is a wire connection, not a device.
+
+* ── Output Inverter Buffer ────────────────────────────────
+M_buf_p  VCO_out  net5  VDD  VDD  pmos  W=4u  L=100n
+M_buf_n  VCO_out  net5  GND  GND  nmos  W=2u  L=100n
+
+.ENDS CSVCO
+
+* ============================================================
+* Testbench
+* ============================================================
+VDD   VDD   GND   DC 1.2
+Vctrl Vctrl GND   DC 0.6
+
+* Instantiate CSVCO
+X1  VDD GND Vctrl VCO_out  CSVCO
+
+* Simulation Commands
+.tran 1p 1u          $ Transient: 1ps step, 1µs duration
+.measure TRAN freq   TRIG v(VCO_out) VAL=0.6 RISE=2
++                    TARG v(VCO_out) VAL=0.6 RISE=3
++                    GOAL='1/freq'
+
+.end
