@@ -2,21 +2,7 @@
 ### B.Tech Mini Project — Electronics & Communication Engineering
 **Government Engineering College Thrissur | APJ Abdul Kalam Technological University | April 2026**
 
----
 
-## Team Members
-
-| Name | Roll Number |
-|---|---|
-| Adithya S | TCR23EC004 |
-| Arjun Krishna | TCR23EC009 |
-| Nandana Rajesh | TCR23EC049 |
-| Riju G | TCR23EC058 |
-
-**Guide:** Prof. Soumithra, Assistant Professor, Dept. of ECE, GEC Thrissur  
-**Project Coordinators:** Prof. Asha J & Prof. Sunny T D, Dept. of ECE, GEC Thrissur
-
----
 
 ## Abstract
 
