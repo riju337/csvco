@@ -170,12 +170,7 @@ VCO output (`/net2`) swept across all Vctrl values from 100mV to 1.2V. Each row 
 ### Transient Response — 100ns Window
 Zoomed-in view of the same transient sweep over 100ns. Individual cycles are clearly visible at all Vctrl values. The progression from slow (300mV, ~3 cycles visible) to fast (1.2V, dense oscillation) confirms the wide tuning range.
 
-![Transient Response — 100ns](simulations/transient_100ns.png)
 
----
-
-### Lab Monitor — Transient Response (March 19, 2026)
-Photo of the Virtuoso waveform viewer on the lab workstation (GEC Thrissur, EC874-A monitor) showing the `/op_inverter` transient response. Multiple Vctrl traces visible simultaneously. Taken during the simulation session on March 19, 2026 at 16:40.
 
 ![Transient — Lab Monitor Photo](simulations/transient_lab_monitor.png)
 
